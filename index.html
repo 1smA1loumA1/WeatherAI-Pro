@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherAI Pro</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌤️</text></svg>">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>WeatherAI Pro</h1>
+                    <p class="tagline">Intelligent Weather Forecasting</p>
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search for a city..." id="searchInput" value="Tokyo">
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing weather data...</p>
+            </div>
+
+            <div class="error" id="error" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="errorMessage">Failed to fetch weather data. Please try again.</p>
+                <button class="search-btn" id="retryBtn" style="margin-top: 15px;">Retry</button>
+            </div>
+
+            <div id="weatherContent" style="display: none;">
+                <div class="current-weather fade-in">
+                    <div class="current-header">
+                        <div class="location">
+                            <h2 id="cityName">Tokyo</h2>
+                            <p class="condition" id="currentCondition">Partly Cloudy</p>
+                        </div>
+                        <div class="date" id="currentDate"></div>
+                    </div>
+                    <div class="current-main">
+                        <div class="temperature" id="currentTemp">24°C</div>
+                        <div class="weather-icon" id="currentIcon">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                    </div>
+                    <div class="current-details">
+                        <div class="detail-card">
+                            <div class="label">Feels Like</div>
+                            <div class="value" id="feelsLike">25°C</div>
+                        </div>
+                        <div class="detail-card">
+                            <div class="label">Humidity</div>
+                            <div class="value" id="humidity">65%</div>
+                        </div>
+                        <div class="detail-card">
+                            <div class="label">Wind Speed</div>
+                            <div class="value" id="windSpeed">12 km/h</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast fade-in">
+                    <h3 class="section-title">5-Day Forecast</h3>
+                    <div class="forecast-cards" id="forecastCards">
+                        <!-- Forecast cards will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="insights fade-in">
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <div class="insight-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3 class="insight-title">Weather Summary</h3>
+                        </div>
+                        <p class="insight-content" id="weatherSummary">Expect a mix of conditions over the coming days. Today features partly cloudy conditions with temperatures around 24°C. The week ahead shows variability, so stay prepared for changing weather patterns.</p>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <div class="insight-icon">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                            <h3 class="insight-title">What to Wear</h3>
+                        </div>
+                        <p class="insight-content" id="whatToWear">Dress in layers to adapt to changing temperatures. A light jacket is recommended for the cooler evenings. Consider carrying an umbrella as there's a chance of precipitation.</p>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <div class="insight-icon">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <h3 class="insight-title">Activity Suggestions</h3>
+                        </div>
+                        <p class="insight-content" id="activitySuggestions">Great day for outdoor activities like walking or cycling. If the weather turns, indoor options like visiting museums or cafes would be enjoyable. Evening plans should consider the potential for cooler temperatures.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by ismail oumai & WeatherAI  • Last updated: <span id="lastUpdated">-</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
